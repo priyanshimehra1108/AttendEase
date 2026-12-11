@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendEase | Attendance & Queries</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">A</div><div><strong>AttendEase</strong><small>Track • Connect • Resolve</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav" data-page="attendance"><span>✓</span> Attendance</button>
+      <button class="nav" data-page="queries"><span>✉</span> Student Queries <b id="queryCount" class="nav-count">0</b></button>
+      <div class="sidebar-bottom">
+        <div class="profile-mini"><div class="avatar" id="sideAvatar">ST</div><div><strong id="sideName">Student User</strong><small id="sideRole">Student</small></div></div>
+        <button class="logout" id="logoutBtn">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow" id="welcomeEyebrow">YOUR OVERVIEW</p><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="today" id="todayText"></span><button class="user-pill" id="userPill"><span class="avatar small" id="topAvatar">ST</span><span id="topName">Student User</span><span>⌄</span></button></div></header>
+
+      <section id="loginView" class="login-wrap hidden">
+        <div class="login-card">
+          <div class="login-icon">A</div><p class="eyebrow">WELCOME TO ATTENDEASE</p><h2>Sign in to your workspace</h2><p class="muted">A simple place to track attendance and resolve student queries.</p>
+          <label>Your name</label><input id="loginName" placeholder="Enter your name" value="Student User" />
+          <label>Continue as</label><select id="loginRole"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+          <button class="primary full" id="loginBtn">Continue to dashboard <span>→</span></button>
+          <small class="hint">Demo website: choose Student or Teacher to explore both views.</small>
+        </div>
+      </section>
+
+      <section id="dashboardPage" class="page">
+        <div class="hero"><div><p class="hero-kicker">ATTENDANCE, MADE SIMPLE</p><h2>Good to see you, <span id="heroName">Student</span> 👋</h2><p>Stay on top of your attendance and keep every query moving.</p></div><div class="hero-art"><div class="art-circle">✓</div><div class="art-line"></div><div class="art-dot"></div></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total Classes</span><span class="stat-icon blue">▤</span></div><strong id="totalClasses">0</strong><small>Recorded classes</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Present</span><span class="stat-icon green">✓</span></div><strong id="presentCount">0</strong><small>Classes attended</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Absent</span><span class="stat-icon orange">–</span></div><strong id="absentCount">0</strong><small>Classes missed</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Attendance</span><span class="stat-icon purple">◔</span></div><strong id="attendanceRate">0%</strong><small>Overall percentage</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-head"><div><h3>Attendance overview</h3><p class="muted">Your overall class record</p></div><span class="tag">This term</span></div><div class="progress-area"><div class="progress-ring" id="progressRing"><div><strong id="ringValue">0%</strong><small>Attendance</small></div></div><div class="progress-legend"><div><i class="dot present"></i><span>Present</span><b id="legendPresent">0</b></div><div><i class="dot absent"></i><span>Absent</span><b id="legendAbsent">0</b></div><p id="attendanceMessage">Your attendance summary will appear here.</p></div></div></article>
+          <article class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p class="muted">Jump straight into a task</p></div></div><button class="quick-action" data-goto="attendance"><span class="quick-icon blue">✓</span><span><b>View attendance</b><small>Check your class-wise records</small></span><span class="arrow">→</span></button><button class="quick-action" data-goto="queries"><span class="quick-icon purple">✉</span><span><b id="quickQueryTitle">Raise a query</b><small>Get help with an attendance issue</small></span><span class="arrow">→</span></button></article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-head"><div><h3>Recent attendance</h3><p class="muted">Latest recorded classes</p></div><button class="text-btn" data-goto="attendance">View all →</button></div><div id="recentAttendance" class="table-wrap"></div></article>
+      </section>
+
+      <section id="attendancePage" class="page hidden">
+        <div class="page-intro"><div><h2>Attendance records</h2><p>Review class-wise attendance and maintain an up-to-date record.</p></div><button class="primary" id="addAttendanceBtn">＋ Add record</button></div>
+        <div class="filter-row"><input id="attendanceSearch" placeholder="Search subject..." /><select id="attendanceFilter"><option value="all">All statuses</option><option value="Present">Present</option><option value="Absent">Absent</option></select></div>
+        <article class="panel"><div id="attendanceTable" class="table-wrap"></div></article>
+      </section>
+
+      <section id="queriesPage" class="page hidden">
+        <div class="page-intro"><div><h2>Student queries</h2><p>Raise an attendance concern or respond to a student's request.</p></div><button class="primary" id="newQueryBtn">＋ New query</button></div>
+        <div class="query-tabs"><button class="tab active" data-qfilter="all">All queries</button><button class="tab" data-qfilter="Open">Open</button><button class="tab" data-qfilter="Resolved">Resolved</button></div>
+        <div id="queryList" class="query-list"></div>
+      </section>
+
+      <footer>© 2026 AttendEase <span>Made for a smoother campus experience.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="attendanceModal"><div class="modal"><div class="modal-head"><div><p class="eyebrow">ATTENDANCE RECORD</p><h3>Add a class record</h3></div><button class="close" data-close="attendanceModal">×</button></div><form id="attendanceForm"><label>Subject</label><input id="subjectInput" required placeholder="e.g. Data Structures" /><div class="form-two"><div><label>Date</label><input id="dateInput" type="date" required /></div><div><label>Status</label><select id="statusInput"><option>Present</option><option>Absent</option></select></div></div><label>Faculty / Notes (optional)</label><input id="facultyInput" placeholder="e.g. Prof. Sharma" /><button class="primary full">Save attendance</button></form></div></div>
+  <div class="modal-backdrop hidden" id="queryModal"><div class="modal"><div class="modal-head"><div><p class="eyebrow">STUDENT SUPPORT</p><h3 id="queryModalTitle">Raise a query</h3></div><button class="close" data-close="queryModal">×</button></div><form id="queryForm"><label>Subject</label><input id="querySubject" required placeholder="e.g. Attendance correction" /><label>Describe your query</label><textarea id="queryMessage" required rows="4" placeholder="Explain the issue..."></textarea><button class="primary full">Submit query</button></form></div></div>
+  <div class="modal-backdrop hidden" id="replyModal"><div class="modal"><div class="modal-head"><div><p class="eyebrow">TEACHER RESPONSE</p><h3>Respond to query</h3></div><button class="close" data-close="replyModal">×</button></div><form id="replyForm"><input type="hidden" id="replyId" /><label>Response</label><textarea id="replyText" rows="4" required placeholder="Write a helpful response..."></textarea><button class="primary full">Send response & resolve</button></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
